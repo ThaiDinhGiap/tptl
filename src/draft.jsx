@@ -616,17 +616,6 @@ export default function App() {
                         </GhostButton>
                     </div>
                 </div>
-
-                {/* Scroll indicator */}
-                <div
-                    className="float-indicator"
-                    style={{ position: "absolute", bottom: "clamp(24px,4vh,44px)", left: "50%", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, cursor: "pointer", zIndex: 10 }}
-                    onClick={() => scroll("philosophy")}
-                >
-                    <span style={{ color: "rgba(250,248,242,0.18)", fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 600 }}>Cuộn xuống</span>
-                    <div style={{ width: 1, height: "clamp(32px,4vh,48px)", background: "linear-gradient(to bottom, transparent, rgba(232,184,75,0.5))" }} />
-                    <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#e8b84b", boxShadow: "0 0 8px #e8b84b" }} />
-                </div>
             </section>
 
             {/* ── DIVIDER ──────────────────────────────────────────────────────── */}

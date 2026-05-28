@@ -108,6 +108,77 @@ const steps = [
   { num: "04", title: "Trình bày & Bảo vệ", desc: "Thuyết minh triết học trước hội đồng" },
 ];
 
+const quizData = [
+  {
+    id: 1,
+    question: "Theo triết học Mác-Lênin được thể hiện trong đồ án, nền tảng cốt lõi định hình quy hoạch của 'Thành phố tương lai' là gì?",
+    options: [
+      "Lực lượng sản xuất quyết định quan hệ sản xuất.",
+      "Hạ tầng cơ sở quyết định kiến trúc thượng tầng.",
+      "Tồn tại xã hội quyết định ý thức xã hội.",
+      "Vật chất quyết định ý thức.",
+    ],
+    correctAnswer: 1,
+    explanation: "Trong mô hình, hạ tầng cơ sở là nền tảng quyết định kiến trúc thượng tầng: pháp quyền, văn hóa và chính trị.",
+  },
+  {
+    id: 2,
+    question: "Trong mô hình thành phố, cụm bệnh viện biểu tượng Chữ Thập Đỏ khẳng định giá trị cốt lõi nào của hệ thống y tế xã hội chủ nghĩa?",
+    options: [
+      "Tối đa hóa lợi nhuận từ các dịch vụ y tế kỹ thuật cao.",
+      "Cạnh tranh tự do giữa các cơ sở y tế tư nhân và nhà nước.",
+      "Đặt sinh mạng con người lên hàng đầu, chăm sóc sức khỏe toàn dân không vì mục tiêu lợi nhuận.",
+      "Phân bổ dịch vụ y tế dựa trên mức đóng góp thuế của người dân.",
+    ],
+    correctAnswer: 2,
+    explanation: "Cụm bệnh viện đại diện cho hạ tầng an sinh trung tâm, nơi tiến bộ khoa học phục vụ nhân dân và công bằng xã hội.",
+  },
+  {
+    id: 3,
+    question: "Thiết kế vòng xoay giao thông trung tâm và các tuyến đường vòng cung thông suốt mang ý nghĩa chính trị gì?",
+    options: [
+      "Sự phân cấp độc lập giữa các khu vực đô thị để dễ quản lý.",
+      "Tính pháp quyền minh bạch và sự lưu chuyển tài sản công đồng đều đến mọi tế bào xã hội.",
+      "Sự tập trung quyền lực tuyệt đối vào một trung tâm duy nhất.",
+      "Quy hoạch tối ưu hóa quỹ đất để phát triển bất động sản.",
+    ],
+    correctAnswer: 1,
+    explanation: "Mạng lưới kết nối liên tục, không có góc khuất, đại diện cho minh bạch quản lý và phân phối nguồn lực.",
+  },
+  {
+    id: 4,
+    question: "Để đảm bảo tính dân chủ trực tiếp tại khu hành chính và kinh tế, mọi quy hoạch và phân phối tài nguyên đều phải tuân theo nguyên tắc nào?",
+    options: [
+      "Giao phó hoàn toàn cho hệ thống trí tuệ nhân tạo (AI).",
+      "Thông qua sự biểu quyết của một nhóm chuyên gia quản trị số.",
+      "Dựa trên quy luật cung cầu của thị trường tự do.",
+      "Qua phản biện công khai, loại trừ hoàn toàn sự độc quyền hay cô lập địa bàn.",
+    ],
+    correctAnswer: 3,
+    explanation: "Các tòa nhà hành chính là nơi áp dụng tự quản; chính sách và phân phối tài nguyên phải công khai, minh bạch.",
+  },
+  {
+    id: 5,
+    question: "Dòng sông nhân tạo và thảm cỏ xanh trong mô hình minh chứng cho điều gì về định hướng phát triển của xã hội văn minh?",
+    options: [
+      "Sử dụng triệt để tài nguyên nước phục vụ công nghiệp hóa.",
+      "Sự hài hòa giữa phát triển và bảo vệ tự nhiên, bản chất nhân văn hướng tới hạnh phúc thực sự.",
+      "Xây dựng cảnh quan nhân tạo để thúc đẩy kinh tế du lịch.",
+      "Tạo dải phân cách cô lập giữa khu dân cư và trung tâm hành chính.",
+    ],
+    correctAnswer: 1,
+    explanation: "Sự hòa hợp với thiên nhiên là nền tảng của một xã hội văn minh và phát triển bền vững.",
+  },
+];
+
+const navItems = [
+  ["hero", "Trang chủ"],
+  ["philosophy", "Tương tác"],
+  ["features", "Giải mã"],
+  ["quiz", "La bàn"],
+  ["making-of", "Chế tác"],
+];
+
 // ─── HOOKS ───────────────────────────────────────────────────────────────────
 
 function useInView(ref, threshold = 0.12) {
@@ -119,7 +190,7 @@ function useInView(ref, threshold = 0.12) {
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
-  }, []);
+  }, [ref, threshold]);
   return inView;
 }
 
@@ -354,6 +425,25 @@ export default function App() {
         .feature-grid { grid-template-columns: 1fr; }
       }
 
+      /* Responsive quiz layout */
+      .quiz-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
+        gap: clamp(18px, 3vw, 34px);
+        align-items: stretch;
+      }
+      .quiz-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 860px) {
+        .quiz-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 620px) {
+        .quiz-options { grid-template-columns: 1fr; }
+      }
+
       /* Responsive philosophy layout */
       .philosophy-grid {
         display: grid;
@@ -445,7 +535,7 @@ export default function App() {
 
             {/* Desktop Nav */}
             <nav className="nav-desktop">
-              {[["hero", "Trang chủ"], ["philosophy", "Tương tác"], ["features", "Giải mã"], ["making-of", "Chế tác"]].map(([id, label]) => (
+              {navItems.map(([id, label]) => (
                   <NavLink key={id} label={label} onClick={() => scroll(id)} />
               ))}
             </nav>
@@ -472,7 +562,7 @@ export default function App() {
                 padding: "16px clamp(16px,4vw,32px)",
                 display: "flex", flexDirection: "column", gap: 4,
               }}>
-                {[["hero", "Trang chủ"], ["philosophy", "Tương tác"], ["features", "Giải mã"], ["making-of", "Chế tác"]].map(([id, label]) => (
+                {navItems.map(([id, label]) => (
                     <button key={id} onClick={() => scroll(id)} style={{
                       background: "none", border: "none", cursor: "pointer",
                       color: "rgba(250,248,242,0.78)", fontSize: 14, fontFamily: "'Be Vietnam Pro', sans-serif",
@@ -616,18 +706,10 @@ export default function App() {
               <GhostButton onClick={() => scroll("features")}>
                 Giải mã chi tiết
               </GhostButton>
+              <GhostButton onClick={() => scroll("quiz")}>
+                Làm thử thách
+              </GhostButton>
             </div>
-          </div>
-
-          {/* Scroll indicator */}
-          <div
-              className="float-indicator"
-              style={{ position: "absolute", bottom: "clamp(24px,4vh,44px)", left: "50%", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, cursor: "pointer", zIndex: 10 }}
-              onClick={() => scroll("philosophy")}
-          >
-            <span style={{ color: "rgba(250,248,242,0.52)", fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 600 }}>Cuộn xuống</span>
-            <div style={{ width: 1, height: "clamp(32px,4vh,48px)", background: "linear-gradient(to bottom, transparent, rgba(232,184,75,0.5))" }} />
-            <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#e8b84b", boxShadow: "0 0 8px #e8b84b" }} />
           </div>
         </section>
 
@@ -968,6 +1050,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* ── QUIZ ────────────────────────────────────────────────────────── */}
+        <QuizSection />
+
         {/* ── MAKING OF ────────────────────────────────────────────────────── */}
         <section id="making-of" style={{
           padding: "clamp(64px,10vw,120px) clamp(16px,4vw,32px)",
@@ -1082,7 +1167,7 @@ export default function App() {
                 </p>
               </div>
               <nav style={{ display: "flex", gap: "clamp(14px,2vw,28px)", flexWrap: "wrap" }}>
-                {[["hero", "Trang chủ"], ["philosophy", "Tương tác"], ["features", "Giải mã"], ["making-of", "Chế tác"]].map(([id, label]) => (
+                {navItems.map(([id, label]) => (
                     <button key={id} onClick={() => scroll(id)} style={{
                       background: "none", border: "none", cursor: "pointer",
                       color: "rgba(232,230,220,0.62)", fontSize: "clamp(11px,1vw,12px)",
@@ -1112,6 +1197,353 @@ export default function App() {
 }
 
 // ─── MICRO COMPONENTS ─────────────────────────────────────────────────────────
+
+function QuizSection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [completed, setCompleted] = useState(false);
+
+  const currentQuestion = quizData[currentIndex];
+  const selectedAnswer = answers[currentQuestion.id];
+  const isAnswered = selectedAnswer !== undefined;
+  const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+  const answeredCount = Object.keys(answers).length;
+  const score = quizData.reduce((total, item) => total + (answers[item.id] === item.correctAnswer ? 1 : 0), 0);
+  const progress = completed ? 100 : (answeredCount / quizData.length) * 100;
+
+  const chooseAnswer = (optionIndex) => {
+    if (completed) return;
+    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionIndex }));
+  };
+
+  const goNext = () => {
+    if (currentIndex === quizData.length - 1) {
+      setCompleted(true);
+      return;
+    }
+    setCurrentIndex((index) => index + 1);
+  };
+
+  const resetQuiz = () => {
+    setCurrentIndex(0);
+    setAnswers({});
+    setCompleted(false);
+  };
+
+  return (
+      <section id="quiz" style={{
+        padding: "clamp(64px,10vw,120px) clamp(16px,4vw,32px)",
+        background: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(14,22,38,1) 0%, #04080f 62%)",
+        position: "relative",
+        overflow: "hidden",
+      }}>
+        <div style={{
+          position: "absolute", inset: 0, pointerEvents: "none",
+          background: `
+            radial-gradient(ellipse 34% 44% at 18% 30%, rgba(232,184,75,0.08) 0%, transparent 60%),
+            radial-gradient(ellipse 36% 44% at 84% 68%, rgba(16,217,138,0.06) 0%, transparent 60%),
+            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)
+          `,
+          backgroundSize: "auto, auto, 44px 44px, 44px 44px",
+        }} />
+
+        <div style={{ maxWidth: 1120, margin: "0 auto", position: "relative" }}>
+          <AnimatedSection style={{ marginBottom: "clamp(34px,5vw,58px)" }}>
+            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "clamp(18px,3vw,40px)", flexWrap: "wrap" }}>
+              <div>
+                <span style={{ fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "#e8b84b", fontWeight: 700, display: "block", marginBottom: 12 }}>
+                  Mini-game kiến thức
+                </span>
+                <h2 className="display" style={{ fontSize: "clamp(30px,4.6vw,58px)", fontWeight: 600, color: "#faf8f2", lineHeight: 1.08, marginBottom: 16 }}>
+                  La Bàn<br />
+                  <span style={{ fontWeight: 300, fontStyle: "italic", color: "#10d98a" }}>Triết Học</span>
+                </h2>
+                <p style={{ color: "rgba(232,230,220,0.68)", fontSize: "clamp(12px,1.1vw,14px)", maxWidth: 500, lineHeight: 1.85, fontWeight: 300 }}>
+                  Trắc nghiệm nhanh để kiểm tra khả năng đọc mô hình: mỗi lựa chọn mở ngay phần giải thích để người xem nhớ được tầng ý nghĩa phía sau kiến trúc.
+                </p>
+              </div>
+
+              <div style={{
+                minWidth: 170,
+                border: "1px solid rgba(232,184,75,0.18)",
+                borderRadius: 16,
+                padding: "14px 18px",
+                background: "rgba(232,184,75,0.05)",
+              }}>
+                <p style={{ color: "rgba(232,230,220,0.54)", fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, marginBottom: 5 }}>
+                  Điểm hiện tại
+                </p>
+                <p className="display" style={{ color: "#faf8f2", fontSize: "clamp(28px,3vw,40px)", lineHeight: 1, fontWeight: 600 }}>
+                  {score}<span style={{ color: "rgba(232,184,75,0.7)", fontSize: "0.52em" }}>/{quizData.length}</span>
+                </p>
+              </div>
+            </div>
+          </AnimatedSection>
+
+          <div className="quiz-grid">
+            <AnimatedSection delay={100}>
+              <GlassCard accent="#e8b84b" hoverScale={false} style={{ padding: "clamp(22px,3vw,36px)", height: "100%" }}>
+                <p style={{ color: "rgba(232,184,75,0.78)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>
+                  Bản đồ tiến trình
+                </p>
+                <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+                  {quizData.map((item, index) => {
+                    const state = answers[item.id] === undefined ? "pending" : answers[item.id] === item.correctAnswer ? "correct" : "wrong";
+                    const active = !completed && index === currentIndex;
+                    return (
+                        <button
+                            key={item.id}
+                            onClick={() => {
+                              setCurrentIndex(index);
+                              setCompleted(false);
+                            }}
+                            style={{
+                              flex: 1,
+                              height: 38,
+                              borderRadius: 10,
+                              border: active ? "1px solid rgba(232,184,75,0.7)" : "1px solid rgba(255,255,255,0.08)",
+                              background:
+                                  state === "correct" ? "rgba(16,217,138,0.16)" :
+                                      state === "wrong" ? "rgba(248,113,113,0.14)" :
+                                          active ? "rgba(232,184,75,0.12)" : "rgba(255,255,255,0.03)",
+                              color: active ? "#faf8f2" : "rgba(232,230,220,0.72)",
+                              cursor: "pointer",
+                              fontFamily: "'Be Vietnam Pro', sans-serif",
+                              fontSize: 11,
+                              fontWeight: 700,
+                              transition: "all 0.3s cubic-bezier(0.25,1,0.5,1)",
+                            }}
+                        >
+                          {index + 1}
+                        </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ height: 6, background: "rgba(255,255,255,0.06)", borderRadius: 999, overflow: "hidden", marginBottom: 28 }}>
+                  <div style={{
+                    height: "100%",
+                    width: `${progress}%`,
+                    background: "linear-gradient(90deg, #e8b84b, #10d98a)",
+                    borderRadius: 999,
+                    transition: "width 0.45s cubic-bezier(0.25,1,0.5,1)",
+                  }} />
+                </div>
+
+                {completed ? (
+                    <div style={{ animation: "card-rise 0.35s cubic-bezier(0.25,1,0.5,1)" }}>
+                      <p style={{ color: "#faf8f2", fontSize: "clamp(15px,1.4vw,18px)", fontWeight: 700, marginBottom: 10 }}>
+                        Hoàn thành thử thách
+                      </p>
+                      <p style={{ color: "rgba(232,230,220,0.7)", fontSize: "clamp(11px,1vw,13px)", lineHeight: 1.8, marginBottom: 22, fontWeight: 300 }}>
+                        {score >= 4
+                            ? "Bạn đã nắm chắc logic triết học được mã hóa trong mô hình đô thị."
+                            : "Bạn có thể xem lại các điểm sáng trong mô hình rồi làm lại để củng cố phần giải mã."}
+                      </p>
+                      <PrimaryButton onClick={resetQuiz} style={{ width: "100%" }}>
+                        Làm lại
+                      </PrimaryButton>
+                    </div>
+                ) : (
+                    <>
+                      <div style={{
+                        borderRadius: 14,
+                        border: "1px solid rgba(16,217,138,0.14)",
+                        background: "rgba(16,217,138,0.045)",
+                        padding: "14px 16px",
+                        marginBottom: 18,
+                      }}>
+                        <p style={{ color: "#10d98a", fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
+                          Gợi ý trình bày
+                        </p>
+                        <p style={{ color: "rgba(232,230,220,0.68)", fontSize: "clamp(11px,1vw,12px)", lineHeight: 1.75, fontWeight: 300 }}>
+                          Khi thuyết minh, hãy để người xem chọn đáp án trước rồi mới mở phần giải thích. Nhịp tương tác này giúp phần triết học bớt khô và dễ nhớ hơn.
+                        </p>
+                      </div>
+                      <GhostButton onClick={() => scrollTo({ top: document.getElementById("philosophy")?.offsetTop ?? 0, behavior: "smooth" })} style={{ width: "100%" }}>
+                        Xem lại mô hình
+                      </GhostButton>
+                    </>
+                )}
+              </GlassCard>
+            </AnimatedSection>
+
+            <AnimatedSection delay={180}>
+              <GlassCard accent={isAnswered ? (isCorrect ? "#10d98a" : "#f87171") : "#00d4ff"} hoverScale={false} style={{ padding: "clamp(22px,3vw,38px)", minHeight: 520 }}>
+                {completed ? (
+                    <div style={{ height: "100%", minHeight: 440, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+                      <div style={{
+                        width: 92, height: 92, borderRadius: "50%",
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        background: "rgba(16,217,138,0.12)",
+                        border: "1px solid rgba(16,217,138,0.32)",
+                        color: "#10d98a",
+                        fontSize: 42,
+                        marginBottom: 24,
+                        boxShadow: "0 0 60px rgba(16,217,138,0.18)",
+                      }}>
+                        ✓
+                      </div>
+                      <p className="display" style={{ color: "#faf8f2", fontSize: "clamp(32px,5vw,58px)", fontWeight: 600, lineHeight: 1.05, marginBottom: 14 }}>
+                        {score}/{quizData.length} câu đúng
+                      </p>
+                      <p style={{ color: "rgba(232,230,220,0.68)", fontSize: "clamp(12px,1.1vw,14px)", maxWidth: 460, lineHeight: 1.85, fontWeight: 300 }}>
+                        Kết quả này có thể dùng như phần chốt tương tác cuối bài thuyết trình trước khi chuyển sang quy trình chế tác.
+                      </p>
+                    </div>
+                ) : (
+                    <>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 18 }}>
+                        <span style={{
+                          color: "#00d4ff",
+                          background: "rgba(0,212,255,0.08)",
+                          border: "1px solid rgba(0,212,255,0.18)",
+                          borderRadius: 999,
+                          padding: "6px 12px",
+                          fontSize: 9,
+                          letterSpacing: "0.16em",
+                          textTransform: "uppercase",
+                          fontWeight: 700,
+                        }}>
+                          Câu {currentIndex + 1}/{quizData.length}
+                        </span>
+                        <span style={{ color: "rgba(232,230,220,0.46)", fontSize: 10, fontWeight: 600 }}>
+                          Chọn 1 đáp án
+                        </span>
+                      </div>
+
+                      <h3 className="display" style={{
+                        color: "#faf8f2",
+                        fontSize: "clamp(22px,3vw,36px)",
+                        fontWeight: 600,
+                        lineHeight: 1.22,
+                        marginBottom: "clamp(22px,3vw,32px)",
+                      }}>
+                        {currentQuestion.question}
+                      </h3>
+
+                      <div className="quiz-options">
+                        {currentQuestion.options.map((option, index) => {
+                          const isSelected = selectedAnswer === index;
+                          const correct = currentQuestion.correctAnswer === index;
+                          const showCorrect = isAnswered && correct;
+                          const showWrong = isAnswered && isSelected && !correct;
+                          return (
+                              <QuizOptionButton
+                                  key={option}
+                                  option={option}
+                                  index={index}
+                                  isSelected={isSelected}
+                                  showCorrect={showCorrect}
+                                  showWrong={showWrong}
+                                  disabled={isAnswered}
+                                  onClick={() => chooseAnswer(index)}
+                              />
+                          );
+                        })}
+                      </div>
+
+                      <div style={{
+                        minHeight: 124,
+                        marginTop: "clamp(18px,2.6vw,28px)",
+                        borderRadius: 16,
+                        border: `1px solid ${isAnswered ? (isCorrect ? "rgba(16,217,138,0.24)" : "rgba(248,113,113,0.24)") : "rgba(255,255,255,0.08)"}`,
+                        background: isAnswered ? (isCorrect ? "rgba(16,217,138,0.065)" : "rgba(248,113,113,0.06)") : "rgba(255,255,255,0.025)",
+                        padding: "clamp(16px,2vw,20px)",
+                        transition: "all 0.35s cubic-bezier(0.25,1,0.5,1)",
+                      }}>
+                        {isAnswered ? (
+                            <div style={{ animation: "card-rise 0.3s cubic-bezier(0.25,1,0.5,1)" }}>
+                              <p style={{ color: isCorrect ? "#10d98a" : "#f87171", fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8 }}>
+                                {isCorrect ? "Chính xác" : "Cần xem lại"}
+                              </p>
+                              <p style={{ color: "rgba(232,230,220,0.74)", fontSize: "clamp(11px,1vw,13px)", lineHeight: 1.85, fontWeight: 300 }}>
+                                {currentQuestion.explanation}
+                              </p>
+                            </div>
+                        ) : (
+                            <p style={{ color: "rgba(232,230,220,0.52)", fontSize: "clamp(11px,1vw,13px)", lineHeight: 1.8, fontWeight: 300 }}>
+                              Phần giải thích sẽ xuất hiện ngay sau khi chọn đáp án.
+                            </p>
+                        )}
+                      </div>
+
+                      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 22 }}>
+                        <PrimaryButton
+                            onClick={goNext}
+                            style={{ opacity: isAnswered ? 1 : 0.45, pointerEvents: isAnswered ? "auto" : "none" }}
+                        >
+                          {currentIndex === quizData.length - 1 ? "Xem kết quả" : "Câu tiếp theo"}
+                        </PrimaryButton>
+                      </div>
+                    </>
+                )}
+              </GlassCard>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+  );
+}
+
+function QuizOptionButton({ option, index, isSelected, showCorrect, showWrong, disabled, onClick }) {
+  const [hovered, setHovered] = useState(false);
+  const label = ["A", "B", "C", "D"][index];
+  const accent = showCorrect ? "#10d98a" : showWrong ? "#f87171" : isSelected ? "#e8b84b" : "#00d4ff";
+
+  return (
+      <button
+          onClick={onClick}
+          disabled={disabled}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          style={{
+            minHeight: 118,
+            padding: "16px",
+            borderRadius: 16,
+            border: `1px solid ${showCorrect || showWrong || isSelected ? `${accent}60` : hovered ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.08)"}`,
+            background: showCorrect
+                ? "rgba(16,217,138,0.12)"
+                : showWrong
+                    ? "rgba(248,113,113,0.1)"
+                    : hovered && !disabled
+                        ? "rgba(255,255,255,0.055)"
+                        : "rgba(255,255,255,0.025)",
+            color: "#faf8f2",
+            cursor: disabled ? "default" : "pointer",
+            fontFamily: "'Be Vietnam Pro', sans-serif",
+            textAlign: "left",
+            display: "flex",
+            gap: 12,
+            alignItems: "flex-start",
+            transition: "all 0.35s cubic-bezier(0.25,1,0.5,1)",
+            transform: hovered && !disabled ? "translateY(-2px)" : "translateY(0)",
+            boxShadow: showCorrect || showWrong ? `0 12px 34px ${accent}12` : "none",
+          }}
+      >
+        <span style={{
+          width: 30,
+          height: 30,
+          flex: "0 0 30px",
+          borderRadius: 10,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: accent,
+          background: `${accent}12`,
+          border: `1px solid ${accent}32`,
+          fontSize: 11,
+          fontWeight: 800,
+        }}>
+          {showCorrect ? "✓" : showWrong ? "×" : label}
+        </span>
+        <span style={{ color: "rgba(232,230,220,0.82)", fontSize: "clamp(11px,1vw,13px)", lineHeight: 1.65, fontWeight: 400 }}>
+          {option}
+        </span>
+      </button>
+  );
+}
 
 function NavLink({ label, onClick }) {
   const [hovered, setHovered] = useState(false);
