@@ -233,7 +233,7 @@ function GhostButton({ children, onClick, style = {} }) {
           style={{
             padding: "clamp(12px,1.5vw,15px) clamp(24px,3vw,40px)",
             background: hovered ? "rgba(232,184,75,0.08)" : "transparent",
-            color: hovered ? "#e8b84b" : "rgba(232,230,220,0.55)",
+            color: hovered ? "#e8b84b" : "rgba(232,230,220,0.76)",
             border: `1px solid ${hovered ? "rgba(232,184,75,0.5)" : "rgba(255,255,255,0.12)"}`,
             borderRadius: 100,
             fontSize: "clamp(12px,1.2vw,14px)",
@@ -438,7 +438,7 @@ export default function App() {
                 Thành Phố Tương Lai
               </span>
               </div>
-              <p style={{ color: "rgba(232,184,75,0.5)", fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", marginTop: 3, paddingLeft: 17, fontWeight: 600 }}>
+              <p style={{ color: "rgba(232,184,75,0.72)", fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", marginTop: 3, paddingLeft: 17, fontWeight: 600 }}>
                 Bình Đẳng · Dân Chủ · Văn Minh
               </p>
             </div>
@@ -475,7 +475,7 @@ export default function App() {
                 {[["hero", "Trang chủ"], ["philosophy", "Tương tác"], ["features", "Giải mã"], ["making-of", "Chế tác"]].map(([id, label]) => (
                     <button key={id} onClick={() => scroll(id)} style={{
                       background: "none", border: "none", cursor: "pointer",
-                      color: "rgba(250,248,242,0.6)", fontSize: 14, fontFamily: "'Be Vietnam Pro', sans-serif",
+                      color: "rgba(250,248,242,0.78)", fontSize: 14, fontFamily: "'Be Vietnam Pro', sans-serif",
                       fontWeight: 500, letterSpacing: "0.05em", padding: "12px 0", textAlign: "left",
                       borderBottom: "1px solid rgba(255,255,255,0.04)",
                     }}>
@@ -596,13 +596,13 @@ export default function App() {
               {["Bình Đẳng", "Dân Chủ", "Văn Minh"].map((w, i) => (
                   <span key={i} style={{ display: "flex", alignItems: "center", gap: "clamp(8px,1vw,16px)" }}>
                 {i > 0 && <span style={{ width: 3, height: 3, borderRadius: "50%", background: "rgba(232,184,75,0.4)", display: "block" }} />}
-                    <span style={{ color: "rgba(250,248,242,0.4)", fontSize: "clamp(10px,1vw,13px)", letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 500 }}>{w}</span>
+                    <span style={{ color: "rgba(250,248,242,0.72)", fontSize: "clamp(10px,1vw,13px)", letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 500 }}>{w}</span>
               </span>
               ))}
             </div>
 
             <p style={{
-              color: "rgba(250,248,242,0.45)", fontSize: "clamp(13px,1.4vw,16px)", lineHeight: 1.9,
+              color: "rgba(250,248,242,0.76)", fontSize: "clamp(13px,1.4vw,16px)", lineHeight: 1.9,
               maxWidth: 560, margin: "0 auto clamp(32px,4vw,52px)", fontWeight: 300,
             }}>
               Nơi kiến trúc đô thị phản chiếu bản chất của Dân chủ Xã hội chủ nghĩa và Nhà nước Pháp quyền — Lấy con người làm trung tâm.
@@ -625,7 +625,7 @@ export default function App() {
               style={{ position: "absolute", bottom: "clamp(24px,4vh,44px)", left: "50%", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, cursor: "pointer", zIndex: 10 }}
               onClick={() => scroll("philosophy")}
           >
-            <span style={{ color: "rgba(250,248,242,0.18)", fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 600 }}>Cuộn xuống</span>
+            <span style={{ color: "rgba(250,248,242,0.52)", fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 600 }}>Cuộn xuống</span>
             <div style={{ width: 1, height: "clamp(32px,4vh,48px)", background: "linear-gradient(to bottom, transparent, rgba(232,184,75,0.5))" }} />
             <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#e8b84b", boxShadow: "0 0 8px #e8b84b" }} />
           </div>
@@ -665,7 +665,7 @@ export default function App() {
                 Hạ tầng cơ sở quyết định<br />
                 <em style={{ fontStyle: "italic", fontWeight: 400, color: "#10d98a" }}>Kiến trúc thượng tầng</em>
               </h2>
-              <p style={{ color: "rgba(232,230,220,0.45)", fontSize: "clamp(13px,1.3vw,15px)", maxWidth: 520, margin: "0 auto", lineHeight: 1.85, fontWeight: 300 }}>
+              <p style={{ color: "rgba(232,230,220,0.72)", fontSize: "clamp(13px,1.3vw,15px)", maxWidth: 520, margin: "0 auto", lineHeight: 1.85, fontWeight: 300 }}>
                 Trong nhà nước pháp quyền XHCN, mọi quyền lực thuộc về nhân dân. Quy hoạch thành phố không có khu vực bị cô lập.
               </p>
             </AnimatedSection>
@@ -675,13 +675,13 @@ export default function App() {
               <AnimatedSection delay={100}>
                 <GlassCard accent="#e8b84b" hoverScale={false} style={{ padding: "clamp(24px,3vw,44px)", position: "sticky", top: 100 }}>
                   <div style={{ width: 36, height: 2, background: "linear-gradient(90deg, #e8b84b, transparent)", marginBottom: 28, borderRadius: 1 }} />
-                  <p style={{ color: "rgba(232,230,220,0.3)", fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>
+                  <p style={{ color: "rgba(232,230,220,0.58)", fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>
                     Ý tưởng cốt lõi
                   </p>
                   <h3 className="display" style={{ color: "#faf8f2", fontSize: "clamp(20px,2.5vw,28px)", fontWeight: 600, marginBottom: 18, lineHeight: 1.3 }}>
                     Một đô thị<br /><span style={{ color: "#e8b84b" }}>cho con người</span>
                   </h3>
-                  <p style={{ color: "rgba(232,230,220,0.5)", fontSize: "clamp(12px,1.1vw,14px)", lineHeight: 1.85, marginBottom: 22, fontWeight: 300 }}>
+                  <p style={{ color: "rgba(232,230,220,0.74)", fontSize: "clamp(12px,1.1vw,14px)", lineHeight: 1.85, marginBottom: 22, fontWeight: 300 }}>
                     Đường giao thông dạng vòng cung và cầu vượt trung tâm thể hiện sự kết nối liên tục. Dòng sông sinh thái đại diện cho sự hài hòa giữa phát triển kinh tế và bảo vệ tự nhiên.
                   </p>
 
@@ -693,7 +693,7 @@ export default function App() {
                     <p style={{ color: "#e8b84b", fontSize: 9, letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 700, marginBottom: 5 }}>
                       Chất liệu tái chế
                     </p>
-                    <p style={{ color: "rgba(232,230,220,0.45)", fontSize: "clamp(11px,1vw,12px)", lineHeight: 1.7, fontWeight: 300 }}>
+                    <p style={{ color: "rgba(232,230,220,0.68)", fontSize: "clamp(11px,1vw,12px)", lineHeight: 1.7, fontWeight: 300 }}>
                       Xốp · Giấy bìa · Que kem · Nắp chai · Màu Acrylic
                     </p>
                   </div>
@@ -714,10 +714,10 @@ export default function App() {
                               <p style={{ color: activeSpot.accent, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700 }}>{activeSpot.subtitle}</p>
                             </div>
                           </div>
-                          <p style={{ color: "rgba(232,230,220,0.45)", fontSize: "clamp(11px,1vw,12px)", lineHeight: 1.85, fontWeight: 300 }}>{activeSpot.details}</p>
+                          <p style={{ color: "rgba(232,230,220,0.7)", fontSize: "clamp(11px,1vw,12px)", lineHeight: 1.85, fontWeight: 300 }}>{activeSpot.details}</p>
                         </div>
                     ) : (
-                        <p style={{ color: "rgba(232,230,220,0.2)", fontSize: "clamp(11px,1vw,12px)", fontStyle: "italic", lineHeight: 1.75 }}>
+                        <p style={{ color: "rgba(232,230,220,0.6)", fontSize: "clamp(11px,1vw,12px)", fontStyle: "italic", lineHeight: 1.75 }}>
                           ← Nhấn vào các điểm sáng trên ảnh để khám phá ý nghĩa triết học của từng khu vực đô thị.
                         </p>
                     )}
@@ -829,7 +829,7 @@ export default function App() {
                                     <p style={{ color: spot.accent, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
                                       {spot.icon} {spot.title}
                                     </p>
-                                    <p style={{ color: "rgba(232,230,220,0.6)", fontSize: "clamp(10px,0.9vw,11px)", lineHeight: 1.6, fontWeight: 300 }}>
+                                    <p style={{ color: "rgba(232,230,220,0.78)", fontSize: "clamp(10px,0.9vw,11px)", lineHeight: 1.6, fontWeight: 300 }}>
                                       {spot.text}
                                     </p>
                                   </div>
@@ -840,7 +840,7 @@ export default function App() {
 
                       {/* Image label */}
                       <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "24px 16px 16px", background: "linear-gradient(to top, rgba(4,8,15,0.85) 0%, transparent 100%)" }}>
-                        <p style={{ color: "rgba(232,230,220,0.35)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 4, fontWeight: 600 }}>
+                        <p style={{ color: "rgba(232,230,220,0.6)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 4, fontWeight: 600 }}>
                           Mô hình vật lý
                         </p>
                         <p className="display" style={{ color: "#faf8f2", fontSize: "clamp(14px,1.5vw,18px)", fontWeight: 600 }}>
@@ -920,7 +920,7 @@ export default function App() {
                     <span style={{ fontWeight: 300, fontStyle: "italic", color: "#10d98a" }}>Được kiến trúc hóa</span>
                   </h2>
                 </div>
-                <p style={{ color: "rgba(232,230,220,0.35)", fontSize: "clamp(12px,1.1vw,13px)", maxWidth: 280, lineHeight: 1.8, fontWeight: 300 }}>
+                <p style={{ color: "rgba(232,230,220,0.68)", fontSize: "clamp(12px,1.1vw,13px)", maxWidth: 280, lineHeight: 1.8, fontWeight: 300 }}>
                   Các trục cấu trúc chuyển thể lý luận xã hội chủ nghĩa sang cấu trúc đô thị thực tiễn.
                 </p>
               </div>
@@ -953,13 +953,13 @@ export default function App() {
                 <div style={{ position: "relative" }}>
                   <div style={{ width: 1, height: "clamp(24px,3vw,36px)", background: "linear-gradient(to bottom, transparent, rgba(232,184,75,0.4))", margin: "0 auto 20px" }} />
                   <p className="display" style={{
-                    color: "rgba(250,248,242,0.8)", fontSize: "clamp(14px,1.6vw,20px)",
+                    color: "rgba(250,248,242,0.9)", fontSize: "clamp(14px,1.6vw,20px)",
                     fontStyle: "italic", fontWeight: 400, lineHeight: 1.85,
                     maxWidth: 640, margin: "0 auto 18px",
                   }}>
                     "Thành phố xã hội chủ nghĩa không phải là những khối bê tông vô cảm phân chia tài sản, mà là một sinh thể đồng vận, nơi cuộc đời mỗi người tốt đẹp hơn nhờ không gian công cộng đại đồng."
                   </p>
-                  <p style={{ color: "rgba(232,184,75,0.45)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700 }}>
+                  <p style={{ color: "rgba(232,184,75,0.72)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700 }}>
                     — Nhóm nghiên cứu Đồ án Triết học
                   </p>
                 </div>
@@ -996,7 +996,7 @@ export default function App() {
                         background: "linear-gradient(to top, rgba(4,8,15,0.85) 0%, rgba(4,8,15,0.2) 40%, transparent 70%)",
                       }} />
                       <div style={{ position: "absolute", bottom: 20, left: 20, right: 20 }}>
-                        <p style={{ color: "rgba(232,230,220,0.35)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 5, fontWeight: 600 }}>Mô hình vật lý</p>
+                        <p style={{ color: "rgba(232,230,220,0.62)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 5, fontWeight: 600 }}>Mô hình vật lý</p>
                         <p className="display" style={{ color: "#faf8f2", fontSize: "clamp(15px,1.6vw,19px)", fontWeight: 600 }}>Đồ án Thành Phố Tương Lai</p>
                       </div>
                     </div>
@@ -1013,7 +1013,7 @@ export default function App() {
                                onMouseLeave={e => e.currentTarget.style.background = "rgba(255,255,255,0.02)"}
                           >
                             <span style={{ fontSize: "clamp(16px,1.8vw,22px)", display: "block", marginBottom: 5 }}>{m.icon}</span>
-                            <span style={{ color: "rgba(232,230,220,0.35)", fontSize: 9, fontWeight: 600, letterSpacing: "0.05em" }}>{m.name}</span>
+                            <span style={{ color: "rgba(232,230,220,0.66)", fontSize: 9, fontWeight: 600, letterSpacing: "0.05em" }}>{m.name}</span>
                           </div>
                       ))}
                     </div>
@@ -1032,7 +1032,7 @@ export default function App() {
                     Từ Ý Tưởng<br />
                     <span style={{ fontWeight: 300, fontStyle: "italic", color: "#10d98a" }}>Đến Hiện Thực</span>
                   </h2>
-                  <p style={{ color: "rgba(232,230,220,0.45)", fontSize: "clamp(12px,1.2vw,14px)", lineHeight: 1.9, marginBottom: 20, fontWeight: 300 }}>
+                  <p style={{ color: "rgba(232,230,220,0.72)", fontSize: "clamp(12px,1.2vw,14px)", lineHeight: 1.9, marginBottom: 20, fontWeight: 300 }}>
                     Mô hình được hiện thực hóa từ những vật liệu đơn giản: Xốp, giấy bìa, que kem, nắp chai và màu vẽ. Một xã hội tốt đẹp bắt đầu từ sự đoàn kết, tái chế xanh và một tầm nhìn quy hoạch đúng đắn.
                   </p>
 
@@ -1077,7 +1077,7 @@ export default function App() {
                   Thành Phố Tương Lai
                 </span>
                 </div>
-                <p style={{ color: "rgba(232,184,75,0.35)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", paddingLeft: 16, fontWeight: 600 }}>
+                <p style={{ color: "rgba(232,184,75,0.66)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", paddingLeft: 16, fontWeight: 600 }}>
                   Bình Đẳng · Dân Chủ · Văn Minh
                 </p>
               </div>
@@ -1085,23 +1085,23 @@ export default function App() {
                 {[["hero", "Trang chủ"], ["philosophy", "Tương tác"], ["features", "Giải mã"], ["making-of", "Chế tác"]].map(([id, label]) => (
                     <button key={id} onClick={() => scroll(id)} style={{
                       background: "none", border: "none", cursor: "pointer",
-                      color: "rgba(232,230,220,0.25)", fontSize: "clamp(11px,1vw,12px)",
+                      color: "rgba(232,230,220,0.62)", fontSize: "clamp(11px,1vw,12px)",
                       fontFamily: "'Be Vietnam Pro', sans-serif", fontWeight: 500,
                       letterSpacing: "0.06em", textTransform: "uppercase", padding: 0,
                       transition: "color 0.3s",
                     }}
                             onMouseEnter={e => e.target.style.color = "#e8b84b"}
-                            onMouseLeave={e => e.target.style.color = "rgba(232,230,220,0.25)"}
+                            onMouseLeave={e => e.target.style.color = "rgba(232,230,220,0.62)"}
                     >{label}</button>
                 ))}
               </nav>
             </div>
 
             <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "clamp(16px,2vw,24px)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-              <p style={{ color: "rgba(232,230,220,0.15)", fontSize: "clamp(10px,0.9vw,11px)" }}>
+              <p style={{ color: "rgba(232,230,220,0.5)", fontSize: "clamp(10px,0.9vw,11px)" }}>
                 © {new Date().getFullYear()} Nhóm nghiên cứu Đô thị Tương lai
               </p>
-              <p style={{ color: "rgba(232,230,220,0.08)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase" }}>
+              <p style={{ color: "rgba(232,230,220,0.42)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase" }}>
                 Socialist Democracy · Rule of Law · Vietnam
               </p>
             </div>
@@ -1124,7 +1124,7 @@ function NavLink({ label, onClick }) {
             background: hovered ? "rgba(255,255,255,0.05)" : "none",
             border: "none", cursor: "pointer",
             padding: "8px 16px",
-            color: hovered ? "rgba(250,248,242,0.9)" : "rgba(250,248,242,0.4)",
+            color: hovered ? "rgba(250,248,242,0.98)" : "rgba(250,248,242,0.68)",
             fontSize: 11, fontFamily: "'Be Vietnam Pro', sans-serif",
             fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase",
             borderRadius: 8, transition: "all 0.3s cubic-bezier(0.25,1,0.5,1)",
@@ -1165,8 +1165,8 @@ function HotspotButton({ spot, isActive, onClick }) {
         transition: "filter 0.3s",
       }}>{spot.icon}</span>
         <div style={{ textAlign: "left" }}>
-          <p style={{ fontSize: "clamp(10px,0.95vw,11px)", fontWeight: 700, color: isActive ? "#faf8f2" : "rgba(232,230,220,0.6)", lineHeight: 1.3 }}>{spot.title}</p>
-          <p style={{ fontSize: "clamp(9px,0.85vw,10px)", color: isActive ? spot.accent : "rgba(232,230,220,0.3)", marginTop: 2, letterSpacing: "0.04em" }}>{spot.subtitle}</p>
+          <p style={{ fontSize: "clamp(10px,0.95vw,11px)", fontWeight: 700, color: isActive ? "#faf8f2" : "rgba(232,230,220,0.82)", lineHeight: 1.3 }}>{spot.title}</p>
+          <p style={{ fontSize: "clamp(9px,0.85vw,10px)", color: isActive ? spot.accent : "rgba(232,230,220,0.58)", marginTop: 2, letterSpacing: "0.04em" }}>{spot.subtitle}</p>
         </div>
       </button>
   );
@@ -1229,8 +1229,8 @@ function FeatureCard({ card }) {
           border: `1px solid ${card.color}25`,
         }}>{card.label}</span>
 
-        <h3 style={{ fontSize: "clamp(12px,1.15vw,14px)", fontWeight: 700, color: hovered ? "#faf8f2" : "rgba(232,230,220,0.8)", marginBottom: 10, lineHeight: 1.45, transition: "color 0.3s" }}>{card.title}</h3>
-        <p style={{ fontSize: "clamp(11px,1vw,12px)", color: "rgba(232,230,220,0.38)", lineHeight: 1.85, fontWeight: 300 }}>{card.text}</p>
+        <h3 style={{ fontSize: "clamp(12px,1.15vw,14px)", fontWeight: 700, color: hovered ? "#faf8f2" : "rgba(232,230,220,0.9)", marginBottom: 10, lineHeight: 1.45, transition: "color 0.3s" }}>{card.title}</h3>
+        <p style={{ fontSize: "clamp(11px,1vw,12px)", color: "rgba(232,230,220,0.7)", lineHeight: 1.85, fontWeight: 300 }}>{card.text}</p>
       </div>
   );
 }
@@ -1250,11 +1250,11 @@ function StepRow({ step, delay }) {
       >
       <span className="display" style={{
         fontSize: "clamp(16px,1.8vw,20px)", fontWeight: 600,
-        color: "rgba(232,184,75,0.35)", minWidth: 28, lineHeight: 1,
+        color: "rgba(232,184,75,0.68)", minWidth: 28, lineHeight: 1,
       }}>{step.num}</span>
         <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: 16, flex: 1 }}>
-          <p style={{ fontSize: "clamp(12px,1.1vw,13px)", fontWeight: 600, color: "rgba(232,230,220,0.8)", marginBottom: 3 }}>{step.title}</p>
-          <p style={{ fontSize: "clamp(11px,1vw,12px)", color: "rgba(232,230,220,0.3)", fontWeight: 300 }}>{step.desc}</p>
+          <p style={{ fontSize: "clamp(12px,1.1vw,13px)", fontWeight: 600, color: "rgba(232,230,220,0.9)", marginBottom: 3 }}>{step.title}</p>
+          <p style={{ fontSize: "clamp(11px,1vw,12px)", color: "rgba(232,230,220,0.64)", fontWeight: 300 }}>{step.desc}</p>
         </div>
       </div>
   );
